@@ -95,6 +95,8 @@
 
 ---
 
+## Examples
+
     require('mongo')
 
     -- Create a connection object
