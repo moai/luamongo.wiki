@@ -6,7 +6,6 @@
 
     db,err = mongo.Connection.New([{[auto_reconnect], [rw_timeout]}])
 
-
 **connect** - Connect to a mongod instance, optionally specifying a port
 * connection_str:  the database to which you want to connect - [hostname][:port number]  e.g. "localhost:27018"
 
@@ -19,13 +18,7 @@
 * password:  password to authenticate against (required)
 * digestPassword:  if password is _plain text_, set this to true. otherwise assumed to be pre-digested
 
-
-    `ok,err = db:auth({dbname=[database name],
-                      username=[user name], 
-                      password=[password] 
-                      [,digestPassword=[true | false]]})`
-
-
+    `ok,err = db:auth({dbname=[database name], username=[user name], password=[password] [,digestPassword=[bool]]})`
 
 **count** - count number of objects in collection described by _namespace_
 * namespace - the database name and collection e.g. mydatabase.collection_name
