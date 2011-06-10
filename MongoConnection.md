@@ -18,7 +18,7 @@
 * password:  password to authenticate against (required)
 * digestPassword:  if password is _plain text_, set this to true. otherwise assumed to be pre-digested
 
-    `ok,err = db:auth({dbname=[database name], username=[user name], password=[password] [,digestPassword=[bool]]})`
+	`ok,err = db:auth({dbname=[database name], username=[user name], password=[password], digestPassword=[bool]})`
 
 **count** - count number of objects in collection described by _namespace_
 * namespace - the database name and collection e.g. mydatabase.collection_name
