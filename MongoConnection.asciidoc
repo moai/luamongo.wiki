@@ -9,7 +9,9 @@
 **connect** - Connect to a mongod instance, optionally specifying a port
 * connection_str:  the database to which you want to connect - [hostname][:port number]  e.g. "localhost:27018"
 
-    ok,err = db:connect(connection_str)
+`    
+ok,err = db:connect(connection_str)
+`
 
 **auth** - Authorize access to a particular database.  Authentication is separate for each database on the server -- you may authenticate for any number of databases on a single connection. The "admin" database is special and once authenticated provides access to all databases on the server.
 
