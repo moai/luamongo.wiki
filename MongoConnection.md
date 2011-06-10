@@ -1,11 +1,11 @@
 ## Methods
 
 **mongo.Connection.New()** - Returns a new Connection object, or nil and an error.
+* auto_reconnect: (default = false) - attempt to reconnect if the database connection is lost
+* rw_timeout: (default = 0, only supported in mongo >= v1.5) - tcp timeout in seconds - this is for read/write, not connect.
 
     db,err = mongo.Connection.New([{[auto_reconnect], [rw_timeout]}])
 
-* auto_reconnect: (default = false) - attempt to reconnect if the database connection is lost
-* rw_timeout: (default = 0, only supported in mongo >= v1.5) - tcp timeout in seconds - this is for read/write, not connect.
 
 **connect** - Connect to a mongod instance, optionally specifying a port
 * connection_str:  the database to which you want to connect - [hostname][:port number]  e.g. "localhost:27018"
@@ -28,6 +28,7 @@
 
 **count** - count number of objects in collection described by _namespace_
 * namespace - the database name and collection e.g. mydatabase.collection_name
+
     count,err = db:count(namespace)
 
 **insert(namespace, value)** - inserts a document into a given collection
@@ -43,25 +44,27 @@
 
 
 **query** - query a given database's collection
-
-    cursor,err = db:query(namespace, query)
-
 * namespace - the database name and collection e.g. mydatabase.collection_name
 * query - a Lua table OR JSON string describing the query to execute
 
-**remove** - remove documents in _namespace_ matching _query_
-    ok,err = db:remove(namespace, query, justOne)
+    cursor,err = db:query(namespace, query)
 
+**remove** - remove documents in _namespace_ matching _query_
 * namespace - the database name and collection e.g. mydatabase.collection_name
 * query - a Lua table OR JSON string describing the query to execute
 * justOne - bool: remove only the first document found matching _query_
 
+    ok,err = db:remove(namespace, query, justOne)
+
+
+
 **update** - update a document in _namespace_ matching _query_
+* namespace - the database name and collection e.g. mydatabase.collection_name
+* query - a Lua table OR JSON string describing the query to execute
 
     ok,err = db:update(namespace, query, modifier, upsert, multi)
 
-* namespace - the database name and collection e.g. mydatabase.collection_name
-* query - a Lua table OR JSON string describing the query to execute
+
 
 **is_failed**
     is_failed = db:is_failed()
