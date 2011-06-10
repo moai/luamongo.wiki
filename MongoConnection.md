@@ -13,9 +13,9 @@
 
 *connection_str:  the database to which you want to connect - [hostname][:port number]  e.g. "localhost:27018"
 
-auth - Authorize access to a particular database.  Authentication is separate for each database on the server -- you may authenticate for any number of databases on a single connection. The "admin" database is special and once authenticated provides access to all databases on the server.
+auth(table) - Authorize access to a particular database.  Authentication is separate for each database on the server -- you may authenticate for any number of databases on a single connection. The "admin" database is special and once authenticated provides access to all databases on the server.
 
-    ok,err = db:auth(t)
+    ok,err = db:auth({dbname=[database name], username=[user name], password=[password], [digestPassword=[true | false]]})
 
 * dbname:  database to authenticate (required)
 * username:  username to authenticate against (required)
