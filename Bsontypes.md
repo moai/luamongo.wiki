@@ -1,7 +1,7 @@
 luamongo automatically marshals data between Lua types and BSON types. Here is the mapping:
 
 <table>
-<th><Lua Type</th><th>BSON Type</th><th>Notes</th>
+<th>Lua Type</th><th>BSON Type</th><th>Notes</th>
 <tbody>
 <tr><td>nil</td><td>Null</td><td>value</td></tr>
 <tr><td>boolean</td><td>Boolean</td><td></td></tr>
@@ -14,23 +14,30 @@ luamongo automatically marshals data between Lua types and BSON types. Here is t
 <tr><td>mongo.NumberInt</td><td>32-bit integer</td><td></td></tr>	
 <tr><td>mongo.NumberLong</td><td>64-bit integer</td><td>precision lost</td></tr>
 <tr><td>mongo.Symbol</td><td>Symbol</td><td></td></tr>	
-<tr><td>mongo.ObjectID</td><td>ObjectID</td><td>MongoDB document ID</td></tr>
+<tr><td>mongo.ObjectID</td><td>ObjectID</td><td><a href="http://www.mongodb.org/display/DOCS/Object+IDs">MongoDB document ID</a></td></tr>
 <tr><td>thread</td><td>UNSUPPORTED</td><td></td></tr>	
 <tr><td>function</td><td>UNSUPPORTED</td><td></td></tr>	
 <tr><td>userdata</td><td>UNSUPPORTED</td><td></td></tr>
 <tbody>
-</table>	
-How To Use BSON Types
+</table>
+	
+###How To Use BSON Types
 You use the non-native types as follows:
 
--- store 'foo' as an integer, and 'bar' as a float
-db:insert('test.values', { foo = mongo.NumberInt(5), bar = 5 }
-64-bit Integer Precision Warning
+store 'foo' as an integer, and 'bar' as a float
+
+    db:insert('test.values', { foo = mongo.NumberInt(5), bar = 5 }
+
+###64-bit Integer Precision Warning
+
 Many BSON types are natively 64-bit integers. However, Lua numbers only support 52-bits of integer precision. Thus, if you convert these BSON types into Lua, you may lose precision.
 
-Implementation Notes
+###Implementation Notes
+
 The various BSON type objects (e.g. mongo.Date) work by creating a table with the following structure:
 
-t[1] = value
-getmetatable(t).__bsontype = numeric_code_of_bson_type
+    t[1] = value
+
+    getmetatable(t).__bsontype = numeric_code_of_bson_type
+
 When the marshalling code sees a table with this metatable field, it will change how it marshals the object. You can find this here in the source code.
