@@ -27,7 +27,9 @@
 
     count,err = db:count(namespace)
 
+
     ok,err = db:insert(namespace, value)
+
 
     ok,err = db:insert(namespace, {value1, value2, ...})
 
@@ -35,11 +37,15 @@ Inserts multiple documents in one system call.
 
     cursor,err = db:query(namespace, query)
 
+
     ok,err = db:remove(namespace, query, single)
+
 
     ok,err = db:update(namespace, query, modifier, upsert, multi)
 
+
     is_failed = db:is_failed()
+
 
     addr = db:get_server_address()
 
