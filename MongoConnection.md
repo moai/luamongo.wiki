@@ -11,7 +11,7 @@
 
     ok,err = db:connect(connection_str)
 
-*connection_str:  the database to which you want to connect - [hostname][:port number]  e.g. "localhost:27018"
+* connection_str:  the database to which you want to connect - [hostname][:port number]  e.g. "localhost:27018"
 
 **auth(table)** - Authorize access to a particular database.  Authentication is separate for each database on the server -- you may authenticate for any number of databases on a single connection. The "admin" database is special and once authenticated provides access to all databases on the server.
 
@@ -25,23 +25,37 @@
 * password:  password to authenticate against (required)
 * digestPassword:  if password is _plain text_, set this to true. otherwise assumed to be pre-digested
 
-count - count number of objects in collection described by _namespace_
+**count** - count number of objects in collection described by _namespace_
+
     count,err = db:count(namespace)
 
-* namespace - the database name and collection to count e.g. mydatabase.collection_name
+* namespace - the database name and collection e.g. mydatabase.collection_name
+
+**insert** - inserts a document into a given collection
 
     ok,err = db:insert(namespace, value)
 
+* namespace - the database name and collection e.g. mydatabase.collection_name
+* value - a Lua table OR JSON string describing the document to insert
 
-    ok,err = db:insert(namespace, {value1, value2, ...})
+**insert_batch** - insert multiple documents into a given collection in one call
 
-Inserts multiple documents in one system call.
+    ok,err = db:insert_batch(namespace, {value1, value2, ...})
+
+* value_n_ - a Lua table OR JSON string describing the documents to insert
+
+query - query a given database's collection
 
     cursor,err = db:query(namespace, query)
 
+* namespace - the database name and collection e.g. mydatabase.collection_name
+* query - a Lua table OR JSON string describing the query to execute
 
-    ok,err = db:remove(namespace, query, single)
+    ok,err = db:remove(namespace, query, justOne)
 
+* namespace - the database name and collection e.g. mydatabase.collection_name
+* query - a Lua table OR JSON string describing the query to execute
+* justOne - bool: remove only the first document found matching _query_
 
     ok,err = db:update(namespace, query, modifier, upsert, multi)
 
