@@ -1,4 +1,4 @@
-luamongo automatically marshals data between Lua types and BSON types. Here is the mapping:
+luamongo automatically marshals data between [Lua types](http://www.lua.org/manual/5.1/manual.html#2.2) and [BSON types](http://www.mongodb.org/display/DOCS/BSON). Here is the mapping:
 
 <table>
 <th>Lua Type</th><th>BSON Type</th><th>Notes</th>
