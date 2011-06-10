@@ -1,15 +1,13 @@
 ## Methods
 
 **mongo.Connection.New()** - Returns a new Connection object, or nil and an error.
+
 * auto_reconnect: (default = false) - attempt to reconnect if the database connection is lost
 * rw_timeout: (default = 0, only supported in mongo >= v1.5) - tcp timeout in seconds - this is for read/write, not connect.
-
-    db,err = mongo.Connection.New([{[auto_reconnect], [rw_timeout]}])
 
 **connect** - Connect to a mongod instance, optionally specifying a port
 
 * connection_str:  the database to which you want to connect - [hostname][:port number]  e.g. "localhost:27018"
-
 
     ok,err = db:connect(connection_str)
 
@@ -71,6 +69,7 @@
 **get_server_address**
     addr = db:get_server_address()
 
+---
 
     require('mongo')
 
@@ -100,3 +99,4 @@
             print(result.a)
             print(result.b)
     end
+----
