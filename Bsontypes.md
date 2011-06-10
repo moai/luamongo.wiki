@@ -40,4 +40,4 @@ The various BSON type objects (e.g. mongo.Date) work by creating a table with th
 
     getmetatable(t).__bsontype = numeric_code_of_bson_type
 
-When the marshalling code sees a table with this metatable field, it will change how it marshals the object. You can find this here in the source code.
+When the marshalling code sees a table with this metatable field, it will change how it marshals the object. You can find this in [utils.cpp [90]](https://github.com/moai/luamongo/blob/master/utils.cpp).
