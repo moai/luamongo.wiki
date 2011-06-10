@@ -1,70 +1,93 @@
 ## Methods
 
-**mongo.Connection.New()** - Returns a new Connection object, or nil and an error.
+**mongo.Connection.New(auto_reconnect, rw_timeout)** - Returns a new Connection object, or nil and an error.
+
+    db, err = mongo.Connection.New([bool], [int])
 
 * auto_reconnect: (default = false) - attempt to reconnect if the database connection is lost
 * rw_timeout: (default = 0, only supported in mongo >= v1.5) - tcp timeout in seconds - this is for read/write, not connect.
+
 ---
-**connect** - Connect to a mongod instance, optionally specifying a port
+
+**connect(connection_str)** - Connect to a mongo server, optionally specifying a port.
+
+    ok, err = db:connect([connection string] 
 
 * connection_str:  the database to which you want to connect - [hostname][:port number]  e.g. "localhost:27018"
+
 ---
-**auth** - Authorize access to a particular database.  Authentication is separate for each database on the server -- you may authenticate for any number of databases on a single connection. The "admin" database is special and once authenticated provides access to all databases on the server.
+**db:auth(dbname, username, password, digestPassword)** - Authorize access to a particular database.  Authentication is separate for each database on the server -- you may authenticate for any number of databases on a single connection. The 'admin' database is special and once authenticated provides access to all databases on the server.
+
+    ok, err = db:auth({dbname=[name], username=[username], password=[password], digestPassword=[true|false]})
 
 + dbname:  database to authenticate (required)
 + username:  username to authenticate against (required)
 + password:  password to authenticate against (required)
 + digestPassword:  if password is _plain text_, set this to true. otherwise assumed to be pre-digested
 
+---
 
-    ok,err = db:auth({dbname=[database name], username=[user name], password=[password], digestPassword=[bool]})
+**db:count(namespace)** - count number of objects in collection described by _namespace_
 
-**count** - count number of objects in collection described by _namespace_
+    count, err = db:count([namespace])
+
 * namespace - the database name and collection e.g. mydatabase.collection_name
 
-
-    count,err = db:count(namespace)
+---
 
 **insert(namespace, value)** - inserts a document into a given collection
+
+    ok,err = db:insert(namespace, [table | JSON])
+
 * namespace - the database name and collection e.g. mydatabase.collection_name
 * value - a Lua table OR JSON string describing the document to insert
 
-
-    ok,err = db:insert(namespace, value)
+---
 
 **insert_batch** - insert multiple documents into a given collection in one call
+
+    ok,err = db:insert_batch(namespace, [table | JSON])
+
 * value_n_ - a Lua table OR JSON string describing the documents to insert
 
+---
 
-    ok,err = db:insert_batch(namespace, {value1, value2, ...})
+**query(namespace, query)** - query a given database's collection
 
+    cursor,err = db:query([namespace], [table | JSON])
 
-**query** - query a given database's collection
 * namespace - the database name and collection e.g. mydatabase.collection_name
 * query - a Lua table OR JSON string describing the query to execute
 
-
-    cursor,err = db:query(namespace, query)
+---
 
 **remove** - remove documents in _namespace_ matching _query_
+
+    ok,err = db:remove([namespace], [table | JSON], [true|false])
+
 * namespace - the database name and collection e.g. mydatabase.collection_name
 * query - a Lua table OR JSON string describing the query to execute
 * justOne - bool: remove only the first document found matching _query_
 
-
-    ok,err = db:remove(namespace, query, justOne)
+---
 
 **update** - update a document in _namespace_ matching _query_
-* namespace - the database name and collection e.g. mydatabase.collection_name
-* query - a Lua table OR JSON string describing the query to execute
-
 
     ok,err = db:update(namespace, query, modifier, upsert, multi)
 
+* namespace - the database name and collection e.g. mydatabase.collection_name
+* query - a Lua table OR JSON string describing the query to execute
+
+---
+
 **is_failed**
+
     is_failed = db:is_failed()
 
+---
+
 **get_server_address**
+
     addr = db:get_server_address()
 
 ---
