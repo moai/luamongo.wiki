@@ -48,6 +48,7 @@
 
     id = cursor:get_id()
 
+---
 
 ###Example
     require('mongo')
