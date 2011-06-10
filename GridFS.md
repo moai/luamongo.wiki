@@ -1,35 +1,69 @@
 ##Methods
-    gridfs, err = mongo.GridFS.New(connection, dbname[, prefix])
+**mongo.GridFS.New(connection, dbname, prefix)**
 
-    gridfile, err = gridfs:find_file(filename)
+    gridfs, err = mongo.GridFS.New([connection obj], [dbname][, prefix])
+
+**gridfs:find_file(filename)**
+
+    gridfile, err = gridfs:find_file([filename])
+
+**gridfs:list()**
 
     cursor = gridfs:list()
 
-    ok, err = gridfs:remove_file(filename)
+**gridfs:remove_file(filename)**
+
+    ok, err = gridfs:remove_file([filename])
+
+**gridfs:store_file(filename, remote_file, content_type)**
 
     gridfile, err = gridfs:store_file(filename[, remote_file[, content_type]])
 
-    chunk, err = gridfile:chunk(chunk_num)
+**gridfile:chunk(chunk_num)**
+
+    chunk, err = gridfile:chunk([chunk_num])
+
+**gridfile:chunk_size()**
 
     chunk_size = gridfile:chunk_size()
 
+**gridfile:content_length()**
+
     content_length = gridfile:content_length()
+
+**gridfile:exists()**
 
     bool = gridfile:exists()
 
+**gridfile:filename()**
+
     filename_str = gridfile:filename()
+
+**gridfile:md5()**
 
     md5_str = gridfile:md5()
 
+**gridfile:metadata()**
+
     metadata_table = gridfile:metadata()
+
+**gridfile:num_chunks()**
 
     num_chunks = gridfile:num_chunks()
 
+**gridfile:upload_date()**
+
     date = gridfile:upload_date()
 
-    success,err = gridfile:write(filename)
+**gridfile:write(filename)**
+
+    success,err = gridfile:write([filename])
+
+**chunk:data()**
 
     str = chunk:data()
+
+**chunk:len()**
 
     length = chunk:len()
 
