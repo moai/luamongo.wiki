@@ -7,6 +7,7 @@
     db,err = mongo.Connection.New([{[auto_reconnect], [rw_timeout]}])
 
 **connect** - Connect to a mongod instance, optionally specifying a port
+
 * connection_str:  the database to which you want to connect - [hostname][:port number]  e.g. "localhost:27018"
 
 
