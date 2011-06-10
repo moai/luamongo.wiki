@@ -25,8 +25,10 @@
 * password:  password to authenticate against (required)
 * digestPassword:  if password is _plain text_, set this to true. otherwise assumed to be pre-digested
 
+count - count number of objects in collection described by _namespace_
     count,err = db:count(namespace)
 
+* namespace - the database name and collection to count e.g. mydatabase.collection_name
 
     ok,err = db:insert(namespace, value)
 
