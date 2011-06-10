@@ -1,32 +1,43 @@
 ## Methods
 
 **mongo.Connection.New()** - Returns a new Connection object, or nil and an error.
+
     db,err = mongo.Connection.New([{[auto_reconnect], [rw_timeout]}])
+
 * auto_reconnect: (default = false) - attempt to reconnect if the database connection is lost
 * rw_timeout: (default = 0, only supported in mongo >= v1.5) - tcp timeout in seconds - this is for read/write, not connect.
 
 **connect(connection_str)** - Connect to a mongod instance, optionally specifying a port
+
     ok,err = db:connect(connection_str)
+
 *connection_str:  the database to which you want to connect - [hostname][:port number]  e.g. "localhost:27018"
 
 auth - Authorize access to a particular database.  Authentication is separate for each database on the server -- you may authenticate for any number of databases on a single connection. The "admin" database is special and once authenticated provides access to all databases on the server.
+
     ok,err = db:auth(t)
+
 * dbname:  database to authenticate (required)
 * username:  username to authenticate against (required)
 * password:  password to authenticate against (required)
 * digestPassword:  if password is _plain text_, set this to true. otherwise assumed to be pre-digested
 
 count,err = db:count(namespace)
+
 ok,err = db:insert(namespace, value)
+
 ok,err = db:insert(namespace, {value1, value2, ...})
+
 Inserts multiple documents in one system call.
 
 cursor,err = db:query(namespace, query)
-TODO: document more options
 
 ok,err = db:remove(namespace, query, single)
+
 ok,err = db:update(namespace, query, modifier, upsert, multi)
+
 is_failed = db:is_failed()
+
 addr = db:get_server_address()
 
     require('mongo')
