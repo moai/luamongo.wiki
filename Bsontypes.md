@@ -1,7 +1,7 @@
 luamongo automatically marshals data between Lua types and BSON types. Here is the mapping:
 
 <table>
-<th><td>Lua Type</td><td>BSON Type</td><td>Notes</td></th>
+<th><Lua Type</th><th>BSON Type</th><th>Notes</th>
 <tbody>
 <tr><td>nil</td><td>Null</td><td>value</td></tr>
 <tr><td>boolean</td><td>Boolean</td><td></td></tr>
