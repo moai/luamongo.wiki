@@ -17,31 +17,32 @@
 
     ok,err = db:auth({dbname=[database name], 
                       username=[user name], 
-                      password=[password], 
-                      [digestPassword=[true | false]]})
+                      password=[password] 
+                      [,digestPassword=[true | false]]})
 
 * dbname:  database to authenticate (required)
 * username:  username to authenticate against (required)
 * password:  password to authenticate against (required)
 * digestPassword:  if password is _plain text_, set this to true. otherwise assumed to be pre-digested
 
-count,err = db:count(namespace)
+    count,err = db:count(namespace)
 
-ok,err = db:insert(namespace, value)
+    ok,err = db:insert(namespace, value)
 
-ok,err = db:insert(namespace, {value1, value2, ...})
+    ok,err = db:insert(namespace, {value1, value2, ...})
 
 Inserts multiple documents in one system call.
 
-cursor,err = db:query(namespace, query)
+    cursor,err = db:query(namespace, query)
 
-ok,err = db:remove(namespace, query, single)
+    ok,err = db:remove(namespace, query, single)
 
-ok,err = db:update(namespace, query, modifier, upsert, multi)
+    ok,err = db:update(namespace, query, modifier, upsert, multi)
 
-is_failed = db:is_failed()
+    is_failed = db:is_failed()
 
-addr = db:get_server_address()
+    addr = db:get_server_address()
+
 
     require('mongo')
 
