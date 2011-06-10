@@ -1,3 +1,32 @@
+**Methods**
+    db,err = mongo.Connection.New(t)
+Returns a new Connection object, or nil and an error. Accepts an optional table of features:
+* auto_reconnect, (default = false)
+* rw_timeout, (default = 0, only supported in mongo >= v1.5)
+
+    ok,err = db:connect(connection_str)
+Connects to the database described by connection_str.  e.g. localhost, localhost:27018, localhost/[database name]
+
+    ok,err = db:auth(t)
+Authenticates a given database using a table of parameters:
+
+* dbname, database to authenticate (required)
+* username, username to authenticate against (required)
+* password, password to authenticate against (required)
+* digestPassword, set to true if password is pre-digested (default = true)
+count,err = db:count(namespace)
+ok,err = db:insert(namespace, value)
+ok,err = db:insert(namespace, {value1, value2, ...})
+Inserts multiple documents in one system call.
+
+cursor,err = db:query(namespace, query)
+TODO: document more options
+
+ok,err = db:remove(namespace, query, single)
+ok,err = db:update(namespace, query, modifier, upsert, multi)
+is_failed = db:is_failed()
+addr = db:get_server_address()
+
     require('mongo')
 
     -- Create a connection object
