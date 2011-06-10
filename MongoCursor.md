@@ -1,38 +1,48 @@
 ##Methods
 
-**next()**
+**next()** - Returns the next single result set (as a table) in the results of a query operation.
 
     result = cursor:next()
 
-Returns the next single result set (as a table) in the results of a query operation.
+---
 
-**results()**
+**results()** - Similar to the next method but returns an iterator function (as opposed to a table) that can be used in a for loop.
 
-iterator = cursor:results()
+    iterator = cursor:results()
 
-Similar to the next method but returns an iterator function (as opposed to a table) that can be used in a for loop.
+---
 
-**has_more()**
+**has_more(in_current_batch)**
 
-    has_more = cursor:has_more(in_current_batch)
+    has_more = cursor:has_more([bool])
 
-pass true to call moreInCurrentBatch (mongo >=1.5)
++ in_current_batch: pass true to call moreInCurrentBatch (mongo >=1.5)
+
+---
 
 **itcount()**
 
     it_count = cursor:itcount()
 
+---
+
 **is_dead()**
 
     is_dead = cursor:is_dead()
+
+---
 
 **is_tailable()**
 
     is_tailable = cursor:is_tailable()
 
+---
+
 **has_result_flag()**
 
     has_result_flag = cursor:has_result_flag()
+
+---
 
 **get_id()**
 
