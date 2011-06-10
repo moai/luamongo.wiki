@@ -1,20 +1,24 @@
 **Methods**
 
-    db,err = mongo.Connection.New(t)
-Returns a new Connection object, or nil and an error. Accepts an optional table of features:
-* auto_reconnect, (default = false)
-* rw_timeout, (default = 0, only supported in mongo >= v1.5)
+mongo.Connection.New() - Returns a new Connection object, or nil and an error.
+    db,err = mongo.Connection.New([{[auto_reconnect], [rw_timeout]}])
 
+* auto_reconnect: (default = false) - attempt to reconnect if the database connection is lost
+* rw_timeout: (default = 0, only supported in mongo >= v1.5) - tcp timeout in seconds - this is for read/write, not connect.
+
+connect(connection_str) - Connect to a mongod instance, optionally specifying a port and database name
     ok,err = db:connect(connection_str)
-Connects to the database described by connection_str.  e.g. localhost, localhost:27018, localhost/[database name]
 
+*connection_str:  e.g. localhost, localhost:27018, localhost/[database name]
+
+auth - Authorize access to a particular database.  Authentication is separate for each database on the server -- you may authenticate for any number of databases on a single connection. The "admin" database is special and once authenticated provides access to all databases on the server.
     ok,err = db:auth(t)
-Authenticates a given database using a table of parameters:
 
-* dbname, database to authenticate (required)
-* username, username to authenticate against (required)
-* password, password to authenticate against (required)
-* digestPassword, set to true if password is pre-digested (default = true)
+* dbname:  database to authenticate (required)
+* username:  username to authenticate against (required)
+* password:  password to authenticate against (required)
+* digestPassword:  if password is _plain text_, set this to true. otherwise assumed to be pre-digested
+
 count,err = db:count(namespace)
 ok,err = db:insert(namespace, value)
 ok,err = db:insert(namespace, {value1, value2, ...})
