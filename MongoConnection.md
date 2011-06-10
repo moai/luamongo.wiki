@@ -1,4 +1,5 @@
 **Methods**
+
     db,err = mongo.Connection.New(t)
 Returns a new Connection object, or nil and an error. Accepts an optional table of features:
 * auto_reconnect, (default = false)
