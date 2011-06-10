@@ -71,12 +71,15 @@
 
 ---
 
-**update** - update a document in _namespace_ matching _query_
+**update(namespace, query, modifier, upsert, multi)** - update a document in _namespace_ matching _query_
 
-    ok,err = db:update(namespace, query, modifier, upsert, multi)
+    ok,err = db:update([namespace], [table | JSON], [table | JSON], [bool], [bool])
 
 * namespace - the database name and collection e.g. mydatabase.collection_name
 * query - a Lua table OR JSON string describing the query to execute
+* modifier - a Lua table or JSON string describing the update
+* upsert - create a new document _modifier_ if no documents match _query_
+* multi - if false, only the first document matching _query_ will be updated
 
 ---
 
