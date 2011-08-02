@@ -5,7 +5,7 @@
     db, err = mongo.Connection.New([bool], [int])
 
 * auto_reconnect: (default = false) - attempt to reconnect if the database connection is lost
-* rw_timeout: (default = 0, only supported in mongo >= v1.5) - tcp timeout in seconds - this is for read/write, not connect.
+* rw_timeout: (default = 0) - tcp timeout in seconds - this is for read/write, not connect.
 
 ---
 
