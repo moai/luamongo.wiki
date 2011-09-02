@@ -11,7 +11,7 @@
 
 **connect(connection_str)** - Connect to a mongo server, optionally specifying a port.
 
-    ok, err = db:connect([connection string] 
+    ok, err = db:connect([connection string]) 
 
 * connection_str:  the database to which you want to connect - [hostname][:port number]  e.g. "localhost:27018"
 
