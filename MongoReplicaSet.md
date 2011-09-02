@@ -9,4 +9,10 @@
 
 ---
 
+**connect(connection_str)** - Connect to a mongo replica set.
+
+    ok, err = db:connect() 
+
+---
+
 The remaining methods are identical to those found in <a href="https://github.com/moai/luamongo/wiki/MongoConnection">MongoConnection</a>.
