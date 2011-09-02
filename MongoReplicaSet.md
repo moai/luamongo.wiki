@@ -9,7 +9,7 @@
 
 ---
 
-**connect(connection_str)** - Connect to a mongo replica set.
+**connect()** - Connect to a mongo replica set.
 
     ok, err = db:connect() 
 
