@@ -13,7 +13,7 @@
 
 **gridfs:list()**
 
-    cursor = gridfs:list()
+    cursor, err = gridfs:list()
 
 ---
 
