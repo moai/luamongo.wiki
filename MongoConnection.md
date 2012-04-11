@@ -1,8 +1,8 @@
 ## Methods
 
-**mongo.Connection.New(auto_reconnect, rw_timeout)** - Returns a new Connection object, or nil and an error.
+**mongo.Connection.New{ [auto_reconnect=bool], [rw_timeout=int] }** - Returns a new Connection object, or nil and an error.
 
-    db, err = mongo.Connection.New([bool], [int])
+    db, err = mongo.Connection.New{}
 
 * auto_reconnect: (default = false) - attempt to reconnect if the database connection is lost
 * rw_timeout: (default = 0) - tcp timeout in seconds - this is for read/write, not connect.
