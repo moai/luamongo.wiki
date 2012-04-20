@@ -14,7 +14,7 @@ luamongo automatically marshals data between [Lua types](http://www.lua.org/manu
 <tr><td>mongo.NumberInt</td><td>32-bit integer</td><td></td></tr>	
 <tr><td>mongo.NumberLong</td><td>64-bit integer</td><td>precision lost</td></tr>
 <tr><td>mongo.Symbol</td><td>Symbol</td><td></td></tr>	
-<tr><td>mongo.ObjectID</td><td>ObjectID</td><td><a href="http://www.mongodb.org/display/DOCS/Object+IDs">MongoDB document ID</a></td></tr>
+<tr><td>mongo.ObjectId</td><td>ObjectID</td><td><a href="http://www.mongodb.org/display/DOCS/Object+IDs">MongoDB document ID</a></td></tr>
 <tr><td>thread</td><td>UNSUPPORTED</td><td></td></tr>	
 <tr><td>function</td><td>UNSUPPORTED</td><td></td></tr>	
 <tr><td>userdata</td><td>UNSUPPORTED</td><td></td></tr>
