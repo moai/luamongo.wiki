@@ -9,6 +9,8 @@
 
     gridfile, err = gridfs:find_file([filename])
 
+`filename` could be a Lua `string` or a Lua `table`.
+
 ---
 
 **gridfs:list()**
@@ -20,6 +22,8 @@
 **gridfs:remove_file(filename)**
 
     ok, err = gridfs:remove_file([filename])
+
+`filename` must be a Lua `string`.
 
 ---
 
@@ -103,7 +107,7 @@
 
 ###Example
 
-    require('mongo')
+    local mongo = require('mongo')
 
     -- Create a connection object
     local db = assert(mongo.Connection.New())

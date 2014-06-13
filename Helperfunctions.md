@@ -12,7 +12,7 @@ If obj is not a BSON data object behaves exactly the same as Lua's builtin tonum
 
 ###Example
 
-    require('mongo')
+    local mongo = require('mongo')
 
     local date = mongo.Date(os.time() * 1000)
     local newint = mongo.NumberInt(123)

@@ -51,7 +51,7 @@
 ---
 
 ###Example
-    require('mongo')
+    local mongo = require('mongo')
     -- query all the values in the namespace 'test.values' where a > 10
     local q1 = assert(db:query('test.values', {a = {['$gt'] = 10}}))
     

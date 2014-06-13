@@ -97,7 +97,7 @@
 
 ## Examples
 
-    require('mongo')
+    local mongo = require('mongo')
 
     -- Create a connection object
     local db = assert(mongo.Connection.New())
