@@ -15,4 +15,5 @@
 
 ---
 
-The remaining methods are identical to those found in <a href="https://github.com/moai/luamongo/wiki/MongoConnection">MongoConnection</a>.
+The remaining methods are identical to those found in <a
+href="https://github.com/moai/luamongo/wiki/MongoConnection">MongoConnection</a>.

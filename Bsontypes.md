@@ -1,4 +1,6 @@
-luamongo automatically marshals data between [Lua types](http://www.lua.org/manual/5.1/manual.html#2.2) and [BSON types](http://www.mongodb.org/display/DOCS/BSON). Here is the mapping:
+luamongo automatically marshals data between
+[Lua types](http://www.lua.org/manual/5.1/manual.html#2.2) and
+[BSON types](http://www.mongodb.org/display/DOCS/BSON). Here is the mapping:
 
 <table>
 <th>Lua Type</th><th>BSON Type</th><th>Notes</th>
@@ -30,14 +32,19 @@ store 'foo' as an integer, and 'bar' as a float
 
 ###64-bit Integer Precision Warning
 
-Many BSON types are natively 64-bit integers. However, Lua numbers only support 52-bits of integer precision. Thus, if you convert these BSON types into Lua, you may lose precision.
+Many BSON types are natively 64-bit integers. However, Lua numbers only support
+52-bits of integer precision. Thus, if you convert these BSON types into Lua,
+you may lose precision.
 
 ###Implementation Notes
 
-The various BSON type objects (e.g. mongo.Date) work by creating a table with the following structure:
+The various BSON type objects (e.g. mongo.Date) work by creating a table with
+the following structure:
 
     t[1] = value
 
     getmetatable(t).__bsontype = numeric_code_of_bson_type
 
-When the marshalling code sees a table with this metatable field, it will change how it marshals the object. You can find this in [utils.cpp [90]](https://github.com/moai/luamongo/blob/master/utils.cpp).
+When the marshalling code sees a table with this metatable field, it will change
+how it marshals the object. You can find this in
+[utils.cpp [90]](https://github.com/moai/luamongo/blob/master/utils.cpp).
