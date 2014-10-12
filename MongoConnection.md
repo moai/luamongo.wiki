@@ -127,4 +127,28 @@ for result in q:results() do
     print(result.b)
 end
 ```
+
+### Orderby query example
+
+```Lua
+> db = mongo.Connection.New()
+> db:connect("localhost")
+> db:insert("tmp.values", { a = 10, b = -1 })
+> db:insert("tmp.values", { a = 20, b = -2 })
+> db:insert("tmp.values", { a = 30, b = -3 })
+> db:insert("tmp.values", { a = 1, b = 4 })
+> c = assert( db:query("tmp.values", "{ query: {}, orderby: { a: 1 } }") )
+> while c:has_more() do t = c:next() print(t.a, t.b) end
+1	4
+10	-1
+20	-2
+30	-3
+> c = assert( db:query("tmp.values", "{ query: {}, orderby: { b: 1 } }") )
+> while c:has_more() do t = c:next() print(t.a,t.b) end
+30	-3
+20	-2
+10	-1
+1	4
+```
+
 ----
