@@ -1,7 +1,7 @@
 ##Methods
-**mongo.GridFileBuilder.New(connection, dbname, chunksize, prefix)**
+**mongo.GridFileBuilder.New(gridfs_instance)**
 
-    builder, err = mongo.GridFS.New([connection obj], [dbname][, chunksize [, prefix]])
+    builder, err = mongo.GridFS.New(gridfs_instance)
 
 ---
 
@@ -37,7 +37,8 @@ local db = assert(mongo.Connection.New())
 assert(db:connect('localhost'))
 
 -- create a GridFileBuilder handle
-local builder = assert(mongo.GridFileBuilder.New(db, 'test'))
+local gridfs = mongo.GridFS.New(db, 'test')
+local builder = assert(mongo.GridFileBuilder.New(gridfs) )
 
 -- example loop generating data on-the-fly
 for i=1,100 do
