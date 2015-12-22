@@ -5,11 +5,19 @@
 
 ---
 
-**gridfs:find_file(filename)**
+**gridfs:find_file(query)**
 
-    gridfile, err = gridfs:find_file([filename])
+    gridfile, err = gridfs:find_file([query])
 
-`filename` could be a Lua `string` or a Lua `table`.
+`query` could be a Lua `string` or a Lua `table`.
+
+---
+
+**gridfs:find_file_by_name(filename)**
+
+    gridfile, err = gridfs:find_file_by_name([filename])
+
+`filename` could be a Lua `string`.
 
 ---
 
