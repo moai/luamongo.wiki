@@ -1,7 +1,7 @@
 ##Methods
 **mongo.GridFileBuilder.New(gridfs_instance)**
 
-    builder, err = mongo.GridFS.New(gridfs_instance)
+    builder, err = mongo.GridFileBuilder.New(gridfs_instance)
 
 ---
 
