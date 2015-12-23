@@ -16,7 +16,7 @@
 * connection_str:  the database to which you want to connect - [hostname][:port number]  e.g. "localhost:27018"
 
 ---
-**db:auth(dbname, username, password, digestPassword)** - Authorize access to a particular database.  Authentication is separate for each database on the server -- you may authenticate for any number of databases on a single connection. The 'admin' database is special and once authenticated provides access to all databases on the server.
+**auth(dbname, username, password, digestPassword)** - Authorize access to a particular database.  Authentication is separate for each database on the server -- you may authenticate for any number of databases on a single connection. The 'admin' database is special and once authenticated provides access to all databases on the server.
 
     ok, err = db:auth({dbname=[name], username=[username], password=[password], digestPassword=[true|false]})
 
@@ -27,7 +27,7 @@
 
 ---
 
-**db:count(namespace)** - count number of objects in collection described by _namespace_
+**count(namespace)** - count number of objects in collection described by _namespace_
 
     count, err = db:count([namespace])
 
@@ -37,7 +37,7 @@
 
 **insert(namespace, value)** - inserts a document into a given collection
 
-    ok,err = db:insert(namespace, [table | JSON])
+    ok,err = db:insert([namespace], [table | JSON])
 
 * namespace - the database name and collection e.g. mydatabase.collection_name
 * value - a Lua table OR JSON string describing the document to insert
@@ -46,7 +46,7 @@
 
 **insert_batch** - insert multiple documents into a given collection in one call
 
-    ok,err = db:insert_batch(namespace, [table | JSON])
+    ok,err = db:insert_batch([namespace], [table | JSON])
 
 * value_n_ - a Lua table OR JSON string describing the documents to insert
 
@@ -83,15 +83,105 @@
 
 ---
 
-**is_failed**
+**is_failed()**
 
     is_failed = db:is_failed()
 
 ---
 
-**get_server_address**
+**get_server_address()**
 
     addr = db:get_server_address()
+
+---
+
+**drop_collection(namespace)**
+
+    ok,err = db:drop_collection([namespace])
+
+---
+
+**drop_index_by_fields(namespace, fields)**
+
+    ok,err = db:drop_index_by_fields([namespace], [table | JSON])
+
+---
+
+**drop_index_by_name(namespace, name)**
+
+    ok,err = db:drop_index_by_name([namespace], [index_name])
+
+---
+
+**drop_indexes(namspace)**
+
+    ok,err = db:drop_indexes([namespace])
+
+---
+
+**exists(namespace)**
+
+    bool = db:exists([namespace])
+
+---
+
+**gen_index_name(fields)**
+
+    name = db:gen_index_name([table | JSON])
+
+---
+
+**enumerate_indexes(namespace)**
+
+    cursor,err = db:enumerate_indexes([namespace])
+
+---
+
+**mapreduce(namespace, map, reduce[, query[, output]])**
+
+    res,err = db:mapreduce([namespace], [JS], [JS], [table | JSON], [string])
+
+* namespace - the database name and collection e.g. mydatabase.collection_name
+* map - a Javascript string implementing the map function
+* reduce - a Javascript string implementing the reduce function
+* query - a Lua table OR JSON string describing the query to execute
+* output - collection where output will be written
+
+---
+
+**reindex(namespace)**
+
+    ok,err = db:reindex([namespace])
+
+---
+
+**get_last_error()**
+
+    string = db:get_last_error([namespace])
+
+---
+
+**get_last_error_detailed()**
+
+    table = db:get_last_error_detailed([namespace])
+
+---
+
+**run_command(namespace, command, options)**
+
+table = db:run_command([namespace], [table | JSON], [number])
+
+---
+
+**get_dbnames()**
+
+    res,err = db:get_dbnames()
+
+---
+
+**get_collections([namespace])**
+
+    res,err = db:get_collections([namespace])
 
 ---
 
