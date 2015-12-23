@@ -1,4 +1,4 @@
-# A Lua driver for mongodb
+# A Lua driver for MongoDB
 
 ## Wiki Documentation
 
@@ -59,7 +59,7 @@ end
 
 ## How It Works
 
-luamongo is a Lua library that wraps the <a
+LuaMongo is a Lua library that wraps the <a
 href="https://github.com/mongodb/mongo-cxx-driver">mongodb C++
 API</a>.
 
@@ -70,7 +70,7 @@ marshalled to a Lua table.
 
 ## Installing
 
-luarocks can be used to install luamongo last SCM version:
+luarocks can be used to install LuaMongo last SCM version:
 
     luarocks install "https://raw.githubusercontent.com/moai/luamongo/master/rockspec/luamongo-scm-0.rockspec"
 
