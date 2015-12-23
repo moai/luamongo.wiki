@@ -5,13 +5,13 @@
 
 ---
 
-**builder:append(string)**
+**append(data)**
 
     ok, err = builder:append([string])
 
 ---
 
-**builder:write(string)**
+**write(data)**
 
     ok, err = builder:write([string])
 
@@ -19,7 +19,7 @@ It is an alias of `builder:append(string)`.
 
 ---
 
-**builder:build(remote_filename)**
+**build(remote_filename)**
 
     ok, err = gridfs:build([remote_filename])
 

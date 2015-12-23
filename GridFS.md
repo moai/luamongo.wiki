@@ -5,7 +5,7 @@
 
 ---
 
-**gridfs:find_file(query)**
+**find_file(query)**
 
     gridfile, err = gridfs:find_file([query])
 
@@ -13,7 +13,7 @@
 
 ---
 
-**gridfs:find_file_by_name(filename)**
+**find_file_by_name(filename)**
 
     gridfile, err = gridfs:find_file_by_name([filename])
 
@@ -21,13 +21,13 @@
 
 ---
 
-**gridfs:list()**
+**list()**
 
     cursor, err = gridfs:list()
 
 ---
 
-**gridfs:remove_file(filename)**
+**remove_file(filename)**
 
     ok, err = gridfs:remove_file([filename])
 
@@ -35,7 +35,7 @@
 
 ---
 
-**gridfs:store_file(filename, remote_file, content_type)**
+**store_file(filename, remote_file, content_type)**
 
     gridfile, err = gridfs:store_file(filename[, remote_file[, content_type]])
 
