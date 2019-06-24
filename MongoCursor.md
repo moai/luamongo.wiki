@@ -1,4 +1,4 @@
-##Methods
+## Methods
 
 **next()** - Returns the next single result set (as a table) in the results of a query operation.
 
@@ -50,7 +50,7 @@
 
 ---
 
-###Example
+### Example
 ```Lua
 local mongo = require('mongo')
 -- query all the values in the namespace 'test.values' where a > 10
